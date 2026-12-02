@@ -1,12 +1,35 @@
+#include <stdio.h>
+#include <string.h>
 
 void copy(char *psource, char *ptarget, unsigned num_char)
 {
-    // TODO: write your code here
+    unsigned i = 0;
+    while (i < num_char && *psource != '\0')
+    {
+        *ptarget = *psource;
+        psource++;
+        ptarget++;
+        i++;
+    }
+    *ptarget = '\0';
 }
 
 void concatenate(char *psrc1, char *psrc2, char *ptarget, unsigned buffer_size)
 {
-    // TODO: write your code here
+    if (buffer_size == 0)
+    {
+        return;
+    }
+
+    unsigned max_chars = buffer_size - 1;
+    unsigned len1 = strlen(psrc1);
+
+    copy(psrc1, ptarget, max_chars);
+
+    if (max_chars > len1)
+    {
+        copy(psrc2, ptarget + len1, max_chars - len1);
+    }
 }
 
 // DO NOT change the code below
